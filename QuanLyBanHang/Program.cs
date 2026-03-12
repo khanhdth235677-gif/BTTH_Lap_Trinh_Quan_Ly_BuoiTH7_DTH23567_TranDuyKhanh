@@ -1,3 +1,5 @@
+using QuanLyBanHang.Reports;
+
 namespace QuanLyBanHang
 {
     internal static class Program

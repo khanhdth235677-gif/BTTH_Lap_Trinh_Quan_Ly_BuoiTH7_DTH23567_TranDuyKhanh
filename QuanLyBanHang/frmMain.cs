@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using BCrypt.Net;
+using QuanLyBanHang.Reports;
 
 namespace QuanLyBanHang
 {
@@ -23,6 +24,8 @@ namespace QuanLyBanHang
         FormNhanVien nhanVien = null;
         FormHoaDon hoaDon = null;
         frmDangNhap dangNhap = null;
+        frmThongKeSanPham thongKeSanPham = null;
+        frmThongKeDoanhThu thongKeDoanhThu = null;
         string hoVaTenNhanVien = ""; // Lấy tên người dùng hiển thị vào thanh Status.
 
         public frmMain()
@@ -32,8 +35,35 @@ namespace QuanLyBanHang
 
         private void frmMain_Load(object sender, EventArgs e)
         {
+            TaoTaiKhoanAdminMacDinh();
             ChuaDangNhap();
             DangNhap();
+        }
+        void TaoTaiKhoanAdminMacDinh()
+        {
+            if (!context.NhanVien.Any(x => x.TenDangNhap == "tranduykhanh" || x.TenDangNhap == "dothanhvy"))
+            {
+                string khanh = BCrypt.Net.BCrypt.HashPassword("091025");
+
+                var nv = new NhanVien();
+                nv.TenDangNhap = "tranduykhanh";
+                nv.HoVaTen = "Quản trị";
+                nv.MatKhau = khanh;
+                nv.QuyenHan = true;
+
+                context.NhanVien.Add(nv);
+                context.SaveChanges();
+
+                string vy = BCrypt.Net.BCrypt.HashPassword("080603");
+                var n = new NhanVien();
+                n.TenDangNhap = "dothanhvy";
+                n.HoVaTen = "Nhân viên";
+                n.MatKhau = vy;
+                n.QuyenHan = true;
+
+                context.NhanVien.Add(n);
+                context.SaveChanges();
+            }
         }
         private void DangNhap()
         {
@@ -240,6 +270,30 @@ namespace QuanLyBanHang
         private void mnuThoat_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void mnuThongKeSanPham_Click(object sender, EventArgs e)
+        {
+            if (thongKeSanPham == null || thongKeSanPham.IsDisposed)
+            {
+                thongKeSanPham = new frmThongKeSanPham();
+                thongKeSanPham.MdiParent = this;
+                thongKeSanPham.Show();
+            }
+            else
+                thongKeSanPham.Activate();
+        }
+
+        private void mnuThongKeDoanhThu_Click(object sender, EventArgs e)
+        {
+            if (thongKeDoanhThu == null || thongKeDoanhThu.IsDisposed)
+            {
+                thongKeDoanhThu = new frmThongKeDoanhThu();
+                thongKeDoanhThu.MdiParent = this;
+                thongKeDoanhThu.Show();
+            }
+            else
+                thongKeDoanhThu.Activate();
         }
     }
 }

@@ -75,27 +75,27 @@
             // mnuDangNhap
             // 
             mnuDangNhap.Name = "mnuDangNhap";
-            mnuDangNhap.Size = new Size(224, 26);
+            mnuDangNhap.Size = new Size(192, 26);
             mnuDangNhap.Text = "Đăng nhập…";
             mnuDangNhap.Click += mnuDangNhap_Click;
             // 
             // mnuDangXuat
             // 
             mnuDangXuat.Name = "mnuDangXuat";
-            mnuDangXuat.Size = new Size(224, 26);
+            mnuDangXuat.Size = new Size(192, 26);
             mnuDangXuat.Text = "Đăng xuất";
             mnuDangXuat.Click += mnuDangXuat_Click;
             // 
             // mnuDoiMatKhau
             // 
             mnuDoiMatKhau.Name = "mnuDoiMatKhau";
-            mnuDoiMatKhau.Size = new Size(224, 26);
+            mnuDoiMatKhau.Size = new Size(192, 26);
             mnuDoiMatKhau.Text = "Đổi mật khẩu…";
             // 
             // mnuThoat
             // 
             mnuThoat.Name = "mnuThoat";
-            mnuThoat.Size = new Size(224, 26);
+            mnuThoat.Size = new Size(192, 26);
             mnuThoat.Text = "Thoát";
             mnuThoat.Click += mnuThoat_Click;
             // 
@@ -160,12 +160,14 @@
             mnuThongKeSanPham.Name = "mnuThongKeSanPham";
             mnuThongKeSanPham.Size = new Size(233, 26);
             mnuThongKeSanPham.Text = "Thống kê sản phẩm...";
+            mnuThongKeSanPham.Click += mnuThongKeSanPham_Click;
             // 
             // mnuThongKeDoanhThu
             // 
             mnuThongKeDoanhThu.Name = "mnuThongKeDoanhThu";
             mnuThongKeDoanhThu.Size = new Size(233, 26);
             mnuThongKeDoanhThu.Text = "Thống kê doanh thu...";
+            mnuThongKeDoanhThu.Click += mnuThongKeDoanhThu_Click;
             // 
             // mnuTroGiup
             // 

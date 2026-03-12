@@ -81,6 +81,7 @@
             btnHuyBo.TabIndex = 3;
             btnHuyBo.Text = "Hủy bỏ";
             btnHuyBo.UseVisualStyleBackColor = false;
+            btnHuyBo.Click += btnHuyBo_Click;
             // 
             // label1
             // 

@@ -22,6 +22,32 @@ namespace QuanLyBanHang.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("QuanLyBanHang.Data.DanhSachDoanhThu", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("MaHoaDon")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("NgayLap")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TenKhachHang")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TongTien")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("DanhSachDoanhThu");
+                });
+
             modelBuilder.Entity("QuanLyBanHang.Data.HangSanXuat", b =>
                 {
                     b.Property<int>("ID")
@@ -85,8 +111,8 @@ namespace QuanLyBanHang.Migrations
                     b.Property<int>("SanPhamID")
                         .HasColumnType("int");
 
-                    b.Property<short>("SoLuongBan")
-                        .HasColumnType("smallint");
+                    b.Property<int>("SoLuongBan")
+                        .HasColumnType("int");
 
                     b.HasKey("ID");
 
@@ -210,6 +236,31 @@ namespace QuanLyBanHang.Migrations
                     b.ToTable("SanPham");
                 });
 
+            modelBuilder.Entity("QuanLyBanHang.Data.TaiKhoan", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("MatKhau")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Quyen")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TenDangNhap")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("TaiKhoan");
+                });
+
             modelBuilder.Entity("QuanLyBanHang.Data.HoaDon", b =>
                 {
                     b.HasOne("QuanLyBanHang.Data.KhachHang", "KhachHang")
@@ -232,13 +283,13 @@ namespace QuanLyBanHang.Migrations
             modelBuilder.Entity("QuanLyBanHang.Data.HoaDon_ChiTiet", b =>
                 {
                     b.HasOne("QuanLyBanHang.Data.HoaDon", "HoaDon")
-                        .WithMany("HoaDon_ChiTiets")
+                        .WithMany("HoaDon_ChiTiet")
                         .HasForeignKey("HoaDonID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("QuanLyBanHang.Data.SanPham", "SanPham")
-                        .WithMany("HoaDon_ChiTiets")
+                        .WithMany("HoaDon_ChiTiet")
                         .HasForeignKey("SanPhamID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -274,7 +325,7 @@ namespace QuanLyBanHang.Migrations
 
             modelBuilder.Entity("QuanLyBanHang.Data.HoaDon", b =>
                 {
-                    b.Navigation("HoaDon_ChiTiets");
+                    b.Navigation("HoaDon_ChiTiet");
                 });
 
             modelBuilder.Entity("QuanLyBanHang.Data.KhachHang", b =>
@@ -294,7 +345,7 @@ namespace QuanLyBanHang.Migrations
 
             modelBuilder.Entity("QuanLyBanHang.Data.SanPham", b =>
                 {
-                    b.Navigation("HoaDon_ChiTiets");
+                    b.Navigation("HoaDon_ChiTiet");
                 });
 #pragma warning restore 612, 618
         }
